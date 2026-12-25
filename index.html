@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=18" />
+    <link rel="stylesheet" href="styles.css?v=19" />
   </head>
   <body class="is-locked">
     <!-- Subtle warm paper texture overlay -->
@@ -165,7 +165,7 @@
       </header>
 
       <!-- SCROLL STORY: pendant touches the phone and it opens our memories (story.js) -->
-      <div id="story" class="story" aria-hidden="true">
+      <div id="story" class="story" role="region" aria-label="Our memories, swipe left or right">
         <div class="story-stage">
           <div class="story-dusk"></div>
 
@@ -181,7 +181,7 @@
               <div class="story-page">
                 <p class="story-page-title"></p>
                 <p class="story-page-names" dir="auto"></p>
-                <div class="story-window"><div class="story-track"></div></div>
+                <div class="story-track" tabindex="0" role="group" aria-label="Photos"></div>
                 <p class="story-days"><span class="story-days-num"></span> days together</p>
               </div>
             </div>
@@ -190,7 +190,7 @@
             <span class="story-ring"></span>
           </div>
 
-          <div class="story-pendant"><svg viewBox="0 0 120 700" fill="none">
+          <div class="story-pendant" aria-hidden="true"><svg viewBox="0 0 120 700" fill="none">
             <defs>
               <linearGradient id="st-gold" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#fff3d2" />
@@ -216,7 +216,8 @@
           </svg></div>
 
           <div class="story-captions"></div>
-          <div class="story-cards"></div>
+          <button class="story-arrow story-prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="story-arrow story-next" type="button" aria-label="Next photo">›</button>
         </div>
       </div>
 
@@ -767,7 +768,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <script src="config.js?v=13"></script>
-    <script src="app.js?v=21"></script>
-    <script src="story.js?v=1"></script>
+    <script src="app.js?v=22"></script>
+    <script src="story.js?v=2"></script>
   </body>
 </html>

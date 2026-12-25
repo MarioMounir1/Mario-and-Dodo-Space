@@ -391,46 +391,7 @@
     });
   });
 
-  // Each Polaroid is dropped onto the page the first time it scrolls into view.
-  // Remembered by id, because every sync or favorite tap re-renders the grid.
-  const landedPhotoIds = new Set();
-  const landingObserver =
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? new IntersectionObserver(
-          (entries) => {
-            entries
-              .filter((entry) => entry.isIntersecting)
-              .forEach(({ target }, i) => {
-                landingObserver.unobserve(target);
-                landedPhotoIds.add(target.dataset.photoId);
-                target.classList.remove("is-waiting");
-                const tilt = parseFloat(target.style.getPropertyValue("--tilt")) || 0;
-                target.animate(
-                  [
-                    {
-                      opacity: 0,
-                      transform: `translateY(-70px) rotate(${tilt * 5}deg) scale(1.22)`,
-                      boxShadow: "0 60px 70px rgba(56, 37, 26, 0.12)",
-                    },
-                    { opacity: 1, offset: 0.45 },
-                    { transform: `rotate(${tilt}deg)` },
-                  ],
-                  {
-                    duration: 750,
-                    delay: i * 110,
-                    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                    fill: "backwards",
-                  }
-                );
-              });
-          },
-          { rootMargin: "0px 0px -15% 0px" }
-        )
-      : null;
-
   function renderGallery() {
-    if (landingObserver) landingObserver.disconnect();
     const combined = [...cfg.photos, ...dynamicMemories];
 
     visiblePhotos = combined.filter((p) => {
@@ -510,11 +471,6 @@
       });
 
       grid.appendChild(figure);
-      if (landingObserver && !landedPhotoIds.has(String(photo.id))) {
-        figure.dataset.photoId = photo.id;
-        figure.classList.add("is-waiting");
-        landingObserver.observe(figure);
-      }
     });
   }
 
