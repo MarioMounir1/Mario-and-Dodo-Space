@@ -60,6 +60,13 @@ window.SCRAPBOOK_CONFIG = {
     placeholderTone: "rose",
   },
 
+  // Scroll story between the hero and the gallery (uses the first photos below)
+  scrollStory: {
+    intro: "Every memory we have, one touch away",
+    introAr: "كل ذكرياتنا في لمسة واحدة",
+    notification: "Open our memories",
+  },
+
   // Polaroid Photo Gallery
   galleryHeading: "Our Memories",
   gallerySubheadingAr: "ذكرياتنا سوا اللي بنحبها أوي",
@@ -106,6 +113,7 @@ window.SCRAPBOOK_CONFIG = {
     {
       id: "static_4",
       src: "photos/photo-4.jpg",
+      focus: "85% 50%", // part to keep when the scroll story crops it
       date: "Close-up",
       caption: "My prettiest girl",
       captionAr: "قمر من غير ما تحاولي حتى",

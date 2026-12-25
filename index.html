@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
   </head>
   <body class="is-locked">
     <!-- Subtle warm paper texture overlay -->
@@ -164,6 +164,62 @@
         </div>
       </header>
 
+      <!-- SCROLL STORY: pendant touches the phone and it opens our memories (story.js) -->
+      <div id="story" class="story" aria-hidden="true">
+        <div class="story-stage">
+          <div class="story-dusk"></div>
+
+          <div class="story-phone">
+            <div class="story-screen">
+              <div class="story-banner">
+                <span class="story-banner-icon">♥</span>
+                <span>
+                  <b class="story-banner-title" dir="auto"></b>
+                  <span class="story-banner-text"></span>
+                </span>
+              </div>
+              <div class="story-page">
+                <p class="story-page-title"></p>
+                <p class="story-page-names" dir="auto"></p>
+                <div class="story-window"><div class="story-track"></div></div>
+                <p class="story-days"><span class="story-days-num"></span> days together</p>
+              </div>
+            </div>
+            <span class="story-ring"></span>
+            <span class="story-ring"></span>
+            <span class="story-ring"></span>
+          </div>
+
+          <div class="story-pendant"><svg viewBox="0 0 120 700" fill="none">
+            <defs>
+              <linearGradient id="st-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff3d2" />
+                <stop offset=".28" stop-color="#e2bd78" />
+                <stop offset=".55" stop-color="#a87a35" />
+                <stop offset=".78" stop-color="#f3d79c" />
+                <stop offset="1" stop-color="#8d6226" />
+              </linearGradient>
+              <radialGradient id="st-stone" cx=".34" cy=".26" r=".85">
+                <stop offset="0" stop-color="#f6a79f" />
+                <stop offset=".3" stop-color="#c4574f" />
+                <stop offset=".75" stop-color="#7d2527" />
+                <stop offset="1" stop-color="#4a1115" />
+              </radialGradient>
+            </defs>
+            <g stroke-linecap="round">
+              <path d="M22 0 60 592M98 0 60 592" stroke="#7a5524" stroke-width="3.4" />
+              <path d="M22 0 60 592M98 0 60 592" stroke="#f0d08f" stroke-width="2.2" stroke-dasharray="5 4.5" />
+            </g>
+            <circle cx="60" cy="600" r="8" stroke="url(#st-gold)" stroke-width="3.4" />
+            <path d="M60 696C36 674 16 657 16 635c0-14 10-25 23-25 9 0 17 5 21 13 4-8 12-13 21-13 13 0 23 11 23 25 0 22-20 39-44 61Z" fill="url(#st-stone)" stroke="url(#st-gold)" stroke-width="5" stroke-linejoin="round" />
+            <path d="M27 634c0-8 5-14 13-14" stroke="#fff" stroke-opacity=".75" stroke-width="3.4" stroke-linecap="round" />
+          </svg></div>
+
+          <div class="story-captions"></div>
+          <div class="story-cards"></div>
+        </div>
+      </div>
+
       <!-- POLAROID PHOTO GALLERY -->
       <section id="gallery" class="section gallery-section">
         <div class="section-header reveal">
@@ -312,7 +368,7 @@
           <p id="letter-title-ar" class="section-subtitle-ar" dir="rtl" lang="ar"></p>
         </div>
 
-        <article class="letter-paper">
+        <article class="letter-paper reveal">
           <div class="washi-tape washi-corner-left washi-cream" aria-hidden="true"></div>
           <div class="washi-tape washi-corner-right washi-sage" aria-hidden="true"></div>
 
@@ -710,7 +766,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-    <script src="config.js?v=12"></script>
-    <script src="app.js?v=20"></script>
+    <script src="config.js?v=13"></script>
+    <script src="app.js?v=21"></script>
+    <script src="story.js?v=1"></script>
   </body>
 </html>
