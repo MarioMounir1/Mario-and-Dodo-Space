@@ -310,7 +310,7 @@
   }
 
   // ================= HERO & META =================
-  document.title = `${cfg.yourName} & ${cfg.herName} — Our Memories`;
+  document.title = "Mario & Dodo Space";
   $("eyebrow-en").textContent = cfg.eyebrow;
   $("eyebrow-ar").textContent = cfg.eyebrowAr;
   $("hero-title-text").textContent = cfg.heroTitle;
