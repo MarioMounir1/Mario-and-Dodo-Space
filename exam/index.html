@@ -3,7 +3,9 @@
 <title>Mario &amp; Dodo exam practice</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd3dc,#2a1219);--sheet:light-dark(#fff,#1a1013);--ink:light-dark(#221a1d,#f9e9ed);--soft:light-dark(#6b4d56,#cfa9b4);--rose:light-dark(#c81e48,#ff7d9b);--line:light-dark(#f0a3b5,#6d3041);--tint:light-dark(#fff0f3,#2b171d);--ok:light-dark(#0a6b43,#63d6a0);--oktint:light-dark(#e2f5ea,#12301f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -66,9 +68,9 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
 </style></head><body>
 <main id="app"><h1>Exam practice</h1><p>Loading…</p></main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="../config.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script defer src="../config.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),app=$('app');
@@ -76,11 +78,12 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L='ABCDEFGH',TYPES={mcq:'Multiple choice',tf:'True or false',written:'Written'};
 const uid=()=>'q'+Math.random().toString(36).slice(2,10);
 const plural=(n,w)=>n+' '+w+(n==1?'':'s');
-const PEOPLE={mario:{name:'Mario',img:'../photos/avatar-mario.png'},dodo:{name:'Dodo',img:'../photos/avatar-dodo.png'}};
+const PEOPLE={mario:{name:'Mario',img:'mario.png'},dodo:{name:'Dodo',img:'dodo.png'}};
 const raw={get(k,d){try{return JSON.parse(localStorage.getItem('exam:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('exam:'+k,JSON.stringify(v))}catch{}}};
 let me=raw.get('me',null);if(!PEOPLE[me])me=null;
 const store={get:(k,d)=>raw.get(me+':'+k,d),set:(k,v)=>raw.set(me+':'+k,v)}; // each person keeps their own state on a shared device
 let db=null,exams=null,prog={},err='',msg='',unsub=[];
+let live=false,fresh=Promise.resolve(); // fresh resolves once this person's exams and marks have come from the server
 let view='home',cur,run,draft,set,editing=null,confirmDel=false,find='';
 const loadLocal=()=>{cur=store.get('cur',null);run=store.get('run',null);draft=store.get('draft',null);set=store.get('set',{types:['mcq','tf'],n:'20',mode:'practice',min:'0',pool:'all',off:[]})};
 const exam=()=>exams?.find(e=>e.id==cur)||exams?.[0];
@@ -93,11 +96,12 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 let chain=Promise.resolve();
 const DENIED='The online storage is blocking the exam page. Its Firestore rules need to allow the “exams” collection.';
 const write=f=>{const p=chain.then(()=>Promise.race([f(),new Promise((_,no)=>setTimeout(no,12000,{code:'slow'}))]));chain=p.catch(()=>{});return p.catch(e=>{msg=e?.code=='permission-denied'?DENIED:'That did not save. Check your connection and try again.';draw();throw e})};
+const cache=()=>store.set('cache',{exams,prog});
 const sheets=()=>'exams/'+me+'/sheets';
-const saveExam=e=>{const {id,...d}=JSON.parse(JSON.stringify(e));exams=[...exams.filter(x=>x.id!=id),{id,...d}].sort((a,b)=>b.created-a.created);return write(()=>db.doc(sheets()+'/'+id).set(d))};
+const saveExam=e=>{const {id,...d}=JSON.parse(JSON.stringify(e));exams=[...exams.filter(x=>x.id!=id),{id,...d}].sort((a,b)=>b.created-a.created);cache();return write(()=>db.doc(sheets()+'/'+id).set(d))};
 const pdoc=id=>db.doc('exams/'+me+'/marks/'+id);
-const saveProg=id=>{{const d=JSON.parse(JSON.stringify(prog[id]));write(()=>pdoc(id).set(d)).catch(()=>{})}};
-const dropExam=async id=>{await write(()=>db.doc(sheets()+'/'+id).delete());exams=exams.filter(e=>e.id!=id);delete prog[id];write(()=>pdoc(id).delete()).catch(()=>{})};
+const saveProg=id=>{{cache();const d=JSON.parse(JSON.stringify(prog[id]));write(()=>pdoc(id).set(d)).catch(()=>{})}};
+const dropExam=async id=>{await write(()=>db.doc(sheets()+'/'+id).delete());exams=exams.filter(e=>e.id!=id);delete prog[id];cache();write(()=>pdoc(id).delete()).catch(()=>{})};
 
 // ---------- home
 const matching=()=>{const e=exam(),m=marks();return e.questions.filter(q=>set.types.includes(q.t)&&!set.off.includes(q.ch)&&(set.pool=='all'||(set.pool=='wrong'?m[q.id]===0:!(q.id in m))))};
@@ -144,11 +148,13 @@ function test(){
   ${confirmDel?`<div class="note row" role="alert"><p>${plural(run.items.filter((_,k)=>!answered(k)&&run.self[k]===undefined).length,'question')} still blank. Finish anyway?</p><button class="go" data-a="finish2">Finish now</button><button data-a="nodel">Keep going</button></div>`:''}</div>
   <div class="nav" aria-label="Jump to a question">${run.items.map((_,k)=>`<button data-a="jump" data-v="${k}" class="${answered(k)||run.self[k]!==undefined?'d':''} ${k==i?'c':''}" aria-label="Question ${k+1}${answered(k)?', answered':''}">${k+1}</button>`).join('')}</div></div>`}
 const blank=k=>!answered(k)&&run.self[k]===undefined;
-function record(){ // marks for this run; blanks in practice mode are left untried
-  const id=run.exam;if(!exams.some(e=>e.id==id))return;
-  const p=prog[id]=JSON.parse(JSON.stringify(prog[id]||{marks:{},runs:[]}));
-  run.items.forEach((q,i)=>{const r=right(i);if(r===undefined||(run.mode=='practice'&&blank(i)))return;p.marks[q.id]=r});
-  const {s,t}=tally();p.runs=[...p.runs.filter(r=>r.d!=run.t0),{d:run.t0,s,t}].slice(-50);saveProg(id)}
+async function record(){ // marks for this run; blanks in practice mode are left untried
+  const x=run,who=me,id=x.exam,res=x.items.map((q,i)=>[q.id,right(i),blank(i)]),{s,t}=tally();
+  const apply=()=>{if(!exams.some(e=>e.id==id))return false;const p=prog[id]=JSON.parse(JSON.stringify(prog[id]||{marks:{},runs:[]}));
+    for(const [q,r,b] of res)if(r!==undefined&&!(x.mode=='practice'&&b))p.marks[q]=r;
+    p.runs=[...p.runs.filter(r=>r.d!=x.t0),{d:x.t0,s,t}].slice(-50);return true};
+  apply();cache();if(!live){await fresh;if(me!=who)return}
+  if(apply())saveProg(id)}
 function tally(k=()=>true){let s=0,t=0,open=0;run.items.forEach((q,i)=>{if(!k(q))return;const r=right(i);if(r===undefined)open++;else{t++;s+=r}});return{s,t,open}}
 function finish(){confirmDel=false;run.end=Date.now();run.items.forEach((_,i)=>run.shown[i]=true);record();saveRun();go('result')}
 function result(){
@@ -235,15 +241,16 @@ function go(v,keep){view=v;editing=null;confirmDel=false;find='';undo=null;if(!k
 function tick(){const c=$('clock');if(view!='run'||!c||!run)return;const s=Math.floor((Date.now()-run.t0)/1000),left=run.min*60-s;if(run.min&&left<=0){run.late=true;finish();return}const x=run.min?left:s;c.textContent=(run.min?'Time left ':'')+(x/60|0)+':'+String(x%60).padStart(2,'0')}
 setInterval(tick,1000);
 const move=i=>{run.i=Math.max(0,Math.min(run.items.length-1,i));confirmDel=false;saveRun();draw();$('qh')?.focus()};
+const synced=async()=>{if(live)return true;const who=me;msg='Getting the latest version…';draw();await fresh;if(me!=who)return false;msg='';draw();return true};
 const A={
   in:v=>{me=v;raw.set('me',v);loadLocal();connect();go(run&&!run.end?'run':'home')},
-  out:()=>{unsub.forEach(f=>f());unsub=[];me=null;raw.set('me',null);exams=null;prog={};err='';go('home')},
-  hci:async()=>{const id=uid();try{const d=await (await fetch('hci.json')).json();await saveExam({...d,id,created:Date.now()});cur=id;store.set('cur',id);go('home')}catch(e){if(!msg){msg='The sheet could not be loaded. Check your connection.';draw()}}},
+  out:()=>{unsub.forEach(f=>f());unsub=[];me=null;live=false;raw.set('me',null);exams=null;prog={};err='';go('home')},
+  hci:async()=>{const id=uid();try{if(!await synced())return;const d=await (await fetch('hci.json')).json(),p=saveExam({...d,id,created:Date.now()});cur=id;store.set('cur',id);go('home');await p}catch(e){if(!msg){msg='The sheet could not be loaded. Check your connection.';draw()}}},
   copy:async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copied').textContent='Copied.'}catch{const p=$('prompt');p.hidden=false;p.focus();p.select();$('copied').textContent='Copy the text below.'}},
   home:()=>go('home'),tab:v=>{cur=v;store.set('cur',v);set.off=[];store.set('set',set);go('home')},
-  import:()=>{draft??=newDraft();go('import')},manage:()=>go('manage'),
+  import:async()=>{if(await synced()){draft??=newDraft();go('import')}},manage:async()=>{if(await synced())go('manage')},
   askdel:()=>{confirmDel=true;draw();app.querySelector('[data-a=nodel]').focus()},nodel:()=>{confirmDel=false;draw()},
-  dodel:async()=>{const id=exam().id;if(run?.exam==id){run=null;saveRun()}try{await dropExam(id);cur=null;store.set('cur',null);go('home')}catch{}},
+  dodel:async()=>{const id=exam().id;if(!await synced())return;if(run?.exam==id){run=null;saveRun()}try{await dropExam(id);cur=null;store.set('cur',null);go('home')}catch{}},
   start:()=>{const l=shuffle(matching());start(set.n=='all'?l:l.slice(0,+set.n))},
   resume:()=>go('run'),drop:()=>{run=null;saveRun();draw()},leave:()=>go('home'),
   ans:v=>{if(run.shown[run.i])return;run.ans[run.i]=+v;if(run.mode=='practice')run.shown[run.i]=true;saveRun();draw();$('next')?.focus({preventScroll:run.mode!='practice'})},
@@ -283,18 +290,27 @@ addEventListener('keydown',e=>{if(!me||view!='run'||!run||e.ctrlKey||e.metaKey||
 
 // ---------- start
 function connect(){
-  const who=me;exams=null;prog={};err='';let first=true;
-  if(!db){err='The online storage could not be reached. Check your connection and reload.';return}
+  const who=me,c=store.get('cache',null);exams=c?.exams||null;prog=c?.prog||{};err='';live=false;
+  if(db===null)return; // the storage library is still loading and calls connect again
+  if(!db){if(!exams)err='The online storage could not be reached. Check your connection and reload.';return}
+  let ok;fresh=new Promise(r=>ok=r);let gotE=false,gotM=false;
+  const done=()=>{if(gotE&&gotM&&!live){live=true;ok()}};
   const wait=setTimeout(()=>{if(who==me&&exams===null){err='Your questions are taking a while to load. Check your connection.';draw()}},10000);
   const copy=d=>JSON.parse(JSON.stringify(d.data()));
   unsub=[()=>clearTimeout(wait),
   db.collection(sheets()).onSnapshot(s=>{
-    if(s.metadata.fromCache&&!s.docs.length&&exams===null)return;clearTimeout(wait);
-    const next=s.docs.map(d=>({id:d.id,...copy(d)})).filter(e=>Array.isArray(e.questions)).sort((a,b)=>b.created-a.created),same=JSON.stringify(next)==JSON.stringify(exams);exams=next;
-    if(first||(!same&&view=='home')){first=false;draw()}
-  },e=>{clearTimeout(wait);if(exams===null){err=e.code=='permission-denied'?DENIED:'Your questions could not be loaded. Reload to try again.';draw()}}),
-  db.collection('exams/'+me+'/marks').onSnapshot(s=>{s.docs.forEach(d=>prog[d.id]=copy(d));if(view=='home'&&exams)draw()},()=>{})]}
-try{firebase.initializeApp(SCRAPBOOK_CONFIG.firebase.config);db=firebase.firestore()}catch(e){console.warn('Storage did not start',e)}
+    if(s.metadata.fromCache&&!gotE)return;clearTimeout(wait);
+    const next=s.docs.map(d=>({id:d.id,...copy(d)})).filter(e=>Array.isArray(e.questions)).sort((a,b)=>b.created-a.created),first=exams===null,key=l=>JSON.stringify(l?.map(e=>[e.id,e.name,e.created,e.questions.map(q=>[q.id,q.ch,q.t,q.q,q.o,q.a,q.m,q.why])])),same=!first&&key(next)==key(exams);
+    exams=next;cache();if(first||(!same&&view=='home'))draw();gotE=true;done()
+  },e=>{clearTimeout(wait);if(e.code=='permission-denied')msg=DENIED;if(exams===null){err=msg||'Your questions could not be loaded. Reload to try again.';msg='';draw()}}),
+  db.collection('exams/'+me+'/marks').onSnapshot(s=>{
+    if(s.metadata.fromCache&&!gotM)return;
+    const next=Object.fromEntries(s.docs.map(d=>[d.id,copy(d)])),same=Object.keys({...next,...prog}).every(k=>JSON.stringify(Object.entries(next[k]?.marks||{}).sort())==JSON.stringify(Object.entries(prog[k]?.marks||{}).sort()));
+    prog=next;cache();if(!same&&view=='home'&&exams)draw();gotM=true;done()},()=>{})]}
 loadLocal();if(me){if(run&&!run.end)view='run';connect()}draw();
+// The storage library loads in the background, after the page is already usable.
+document.addEventListener('DOMContentLoaded',()=>{
+  try{firebase.initializeApp(SCRAPBOOK_CONFIG.firebase.config);db=firebase.firestore()}catch(e){console.warn('Storage did not start',e);db=false}
+  if(me){connect();if(exams===null&&err)draw()}});
 }
 </script></body></html>
