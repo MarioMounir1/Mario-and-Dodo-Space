@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mario &amp; Dodo exam practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd3dc,#2a1219);--sheet:light-dark(#fff,#1a1013);--ink:light-dark(#221a1d,#f9e9ed);--soft:light-dark(#6b4d56,#cfa9b4);--rose:light-dark(#c81e48,#ff7d9b);--line:light-dark(#f0a3b5,#6d3041);--tint:light-dark(#fff0f3,#2b171d);--ok:light-dark(#0a6b43,#63d6a0);--oktint:light-dark(#e2f5ea,#12301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:auto;padding:clamp(18px,4vw,44px) max(4vw,16px) 64px}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:26px}h3{font-size:20px}
+h1:focus,h2:focus{outline:0}
+p{margin:0;max-width:68ch}
+.pre{white-space:pre-line}
+.soft{color:var(--soft)}.bad{color:var(--rose)}.good{color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gap{display:grid;gap:18px}.push{margin-left:auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:99px;background:none;cursor:pointer}
+button.go{background:var(--ink);color:var(--sheet);font-weight:700}
+button.del{border-color:var(--rose);color:var(--rose)}button.del.go{background:var(--rose);color:var(--sheet)}
+button.link{border:0;padding:8px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input:not([type=checkbox],[type=radio],[type=file]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--sheet)}
+textarea{min-height:120px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--rose);flex:none;margin:0}
+label.f{display:grid;gap:5px;font-weight:700}label.f>*{font-weight:400}
+.sheet{background:var(--sheet);border-radius:6px;padding:clamp(16px,3.5vw,32px);position:relative}
+.marks{padding-left:clamp(34px,6vw,56px)}
+.marks::before{content:"";position:absolute;left:clamp(10px,1.8vw,18px);top:20px;bottom:20px;width:14px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 22px)}
+.ch{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line);cursor:pointer}
+.ch:last-child{border:0}.ch b{line-height:1.25}
+.dots{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--rose)}
+.dots .y{background:var(--ink);border-color:var(--ink)}
+.dots .n{background:linear-gradient(45deg,transparent 44%,var(--rose) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--rose) 44% 56%,transparent 56%)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+.pick{display:flex;gap:9px;align-items:center;min-height:36px;cursor:pointer}
+.ans{display:flex;gap:14px;align-items:center;width:100%;text-align:start;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;background:none}
+.ans span{flex:none;width:32px;height:32px;border:1.5px solid var(--rose);color:var(--rose);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.ans em{margin-left:auto;font-style:normal;font-weight:700;flex:none}
+.ans:not(:disabled):hover{background:var(--tint)}
+.ans.on span{background:var(--ink);color:var(--sheet);border-color:var(--ink)}.ans.on{border-color:var(--ink)}
+.ans:disabled{opacity:1}.ans.r{border-color:var(--ok);background:var(--oktint)}.ans.w{border-color:var(--rose);background:var(--tint)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav button{width:38px;height:38px;min-height:0;padding:0;font-size:14px;border-color:var(--rose)}
+.nav .d{background:var(--ink);color:var(--sheet);border-color:var(--ink)}.nav .c{outline:3px solid var(--rose);outline-offset:2px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.score{font:700 clamp(72px,17vw,132px)/.9 "Barlow Semi Condensed",sans-serif}
+.note{padding:12px 16px;border-radius:8px;background:var(--tint)}.note.g{background:var(--oktint)}
+.item{padding:14px 0;border-top:1.5px solid var(--line);display:grid;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.optrow{display:flex;gap:10px;align-items:center}
+.clock{font-variant-numeric:tabular-nums;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:520px){.big{width:100%}.push{margin-left:0}}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:640px}
+.who button{border:0;border-radius:6px;background:var(--sheet);padding:22px 14px;display:grid;justify-items:center;gap:12px;font:700 28px/1.1 "Barlow Semi Condensed",sans-serif}
+.who button:hover{outline:3px solid var(--ink)}
+.who img{width:min(150px,80%);aspect-ratio:1;object-fit:contain}
+.me{margin-bottom:22px}.me img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:var(--sheet)}
+ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
+</style></head><body>
+<main id="app"><h1>Exam practice</h1><p>Loading…</p></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L='ABCDEFGH',TYPES={mcq:'Multiple choice',tf:'True or false',written:'Written'};
+const uid=()=>'q'+Math.random().toString(36).slice(2,10);
+const plural=(n,w)=>n+' '+w+(n==1?'':'s');
+const PEOPLE={mario:{name:'Mario',img:'../photos/avatar-mario.png'},dodo:{name:'Dodo',img:'../photos/avatar-dodo.png'}};
+const raw={get(k,d){try{return JSON.parse(localStorage.getItem('exam:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('exam:'+k,JSON.stringify(v))}catch{}}};
+let me=raw.get('me',null);if(!PEOPLE[me])me=null;
+const store={get:(k,d)=>raw.get(me+':'+k,d),set:(k,v)=>raw.set(me+':'+k,v)}; // each person keeps their own state on a shared device
+let db=null,exams=null,prog={},err='',msg='',unsub=[];
+let view='home',cur,run,draft,set,editing=null,confirmDel=false,find='';
+const loadLocal=()=>{cur=store.get('cur',null);run=store.get('run',null);draft=store.get('draft',null);set=store.get('set',{types:['mcq','tf'],n:'20',mode:'practice',min:'0',pool:'all',off:[]})};
+const exam=()=>exams?.find(e=>e.id==cur)||exams?.[0];
+const marks=()=>prog[exam()?.id]?.marks||{};
+const chapters=qs=>[...new Set(qs.map(q=>q.ch))];
+const saveRun=()=>store.set('run',run),saveDraft=()=>store.set('draft',draft);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- saving
+let chain=Promise.resolve();
+const DENIED='The online storage is blocking the exam page. Its Firestore rules need to allow the “exams” collection.';
+const write=f=>{const p=chain.then(()=>Promise.race([f(),new Promise((_,no)=>setTimeout(no,12000,{code:'slow'}))]));chain=p.catch(()=>{});return p.catch(e=>{msg=e?.code=='permission-denied'?DENIED:'That did not save. Check your connection and try again.';draw();throw e})};
+const sheets=()=>'exams/'+me+'/sheets';
+const saveExam=e=>{const {id,...d}=JSON.parse(JSON.stringify(e));exams=[...exams.filter(x=>x.id!=id),{id,...d}].sort((a,b)=>b.created-a.created);return write(()=>db.doc(sheets()+'/'+id).set(d))};
+const pdoc=id=>db.doc('exams/'+me+'/marks/'+id);
+const saveProg=id=>{{const d=JSON.parse(JSON.stringify(prog[id]));write(()=>pdoc(id).set(d)).catch(()=>{})}};
+const dropExam=async id=>{await write(()=>db.doc(sheets()+'/'+id).delete());exams=exams.filter(e=>e.id!=id);delete prog[id];write(()=>pdoc(id).delete()).catch(()=>{})};
+
+// ---------- home
+const matching=()=>{const e=exam(),m=marks();return e.questions.filter(q=>set.types.includes(q.t)&&!set.off.includes(q.ch)&&(set.pool=='all'||(set.pool=='wrong'?m[q.id]===0:!(q.id in m))))};
+const pick=(name,val,label,type='radio')=>`<label class="pick"><input type="${type}" name="${name}" id="${name}-${val}" value="${val}" ${(type=='radio'?String(set[name])==val:set[name].includes(val))?'checked':''}>${label}</label>`;
+function home(){
+  if(!exams.length)return `<div class="gap"><h1 tabindex="-1">Your answer sheet is empty</h1><div class="sheet marks gap"><p>Add the questions for your next exam. Photos of the sheet are enough.</p><div class="row"><button class="go" data-a="import">Add questions</button>${me=='mario'?'<button data-a="hci">Load the Human–Computer Interaction sheet</button>':''}</div></div></div>`;
+  const e=exam(),m=marks(),qs=e.questions,done=qs.filter(q=>q.id in m).length,right=qs.filter(q=>m[q.id]).length,av=matching().length,last=prog[e.id]?.runs?.at(-1);
+  return `<div class="gap">
+  ${exams.length>1?`<div class="row tabs">${exams.map(x=>`<button data-a="tab" data-v="${E(x.id)}" aria-pressed="${x.id==e.id}">${E(x.name)}</button>`).join('')}</div>`:''}
+  <div class="gap" style="gap:8px"><h1 tabindex="-1" dir="auto">${E(e.name)}</h1>
+  <p>${done?`${right} of ${qs.length} questions right so far${last?`. Last test: ${last.s} out of ${last.t}`:''}.`:`${plural(qs.length,'question')} ready. Pick your chapters and start.`}</p></div>
+  ${run&&!run.end?`<div class="sheet row"><b>You have a test in progress</b><button class="go push" data-a="resume">Continue it</button><button data-a="drop">Discard it</button></div>`:''}
+  <div class="sheet marks"><div id="chs">${chapters(qs).map((c,i)=>{const l=qs.filter(q=>q.ch==c);return `<label class="ch"><input type="checkbox" id="ch-${i}" data-ch="${E(c)}" ${set.off.includes(c)?'':'checked'}><b dir="auto">${E(c)}</b><span class="soft">${l.filter(q=>m[q.id]).length} / ${l.length}</span><span class="dots" aria-hidden="true">${l.map(q=>`<i class="${q.id in m?(m[q.id]?'y':'n'):''}"></i>`).join('')}</span></label>`}).join('')}</div>
+  <p class="soft" style="font-size:15px;padding-top:12px">Filled means you got it right last time, crossed means wrong, empty means not tried yet.</p></div>
+  <div class="sheet gap"><div class="opts">
+  <fieldset><legend>Questions</legend>${Object.entries(TYPES).map(([k,v])=>pick('types',k,v,'checkbox')).join('')}</fieldset>
+  <fieldset><legend>How it works</legend>${pick('mode','practice','Show each answer')}${pick('mode','exam','Exam: answers at end')}</fieldset>
+  <fieldset><legend>Choose from</legend>${pick('pool','all','All questions')}${pick('pool','wrong','My mistakes')}${pick('pool','new','Not tried yet')}</fieldset>
+  <div class="gap" style="gap:12px;align-content:start"><label class="f">How many<select id="n">${['10','20','40','60','all'].map(v=>`<option value="${v}" ${set.n==v?'selected':''}>${v=='all'?'All of them':v}</option>`).join('')}</select></label>
+  <label class="f">Time limit<select id="min">${['0','10','20','30','60','90','120'].map(v=>`<option value="${v}" ${set.min==v?'selected':''}>${v=='0'?'No limit':v+' minutes'}</option>`).join('')}</select></label></div></div>
+  <div class="row"><button class="go big" data-a="start" ${av?'':'disabled'}>${av?`Start with ${plural(set.n=='all'?av:Math.min(av,+set.n),'question')}`:'No questions match'}</button>${av?'':'<span class="soft">Tick more chapters or question types.</span>'}</div></div>
+  <div class="row"><button data-a="import">Add new questions</button><button data-a="manage">View and edit answers</button><button class="del" data-a="askdel">Delete this exam</button></div>
+  ${confirmDel?`<div class="sheet row" role="alert"><p>Delete “${E(e.name)}” with all ${plural(e.questions.length,'question')} and your marks? This cannot be undone.</p><button class="del go" data-a="dodel">Delete exam</button><button data-a="nodel">Keep it</button></div>`:''}
+  </div>`}
+
+// ---------- test
+function start(list){
+  const fixed=/\b(above|below|none of|all of|both)\b/i;
+  const items=shuffle(list).map(q=>({...q,ord:q.t=='mcq'&&!q.o.some(o=>fixed.test(o))?shuffle(q.o.map((_,i)=>i)):(q.o||[]).map((_,i)=>i)}));
+  items.sort((a,b)=>(a.t=='written')-(b.t=='written'));
+  run={exam:exam().id,name:exam().name,mode:set.mode,items,i:0,ans:{},self:{},shown:{},t0:Date.now(),min:+set.min};saveRun();go('run')}
+const answered=i=>run.ans[i]!==undefined&&run.ans[i]!=='';
+const right=i=>{const q=run.items[i];return q.t=='written'?run.self[i]:(answered(i)?+(run.ans[i]===q.a):0)};
+const selfMark=i=>`<div class="row"><b>Did you get it?</b><button data-a="self" data-i="${i}" data-v="1" class="${run.self[i]===1?'go':''}" aria-pressed="${run.self[i]===1}">Yes, I got it</button><button data-a="self" data-i="${i}" data-v="0" class="${run.self[i]===0?'go':''}" aria-pressed="${run.self[i]===0}">Not yet</button></div>`;
+function test(){
+  const i=run.i,q=run.items[i],n=run.items.length,sh=run.shown[i],last=i==n-1;
+  let body;
+  if(q.t=='written')body=`<label class="f">Your answer<textarea id="written" dir="auto" rows="6">${E(run.ans[i])}</textarea></label>${run.mode=='practice'?(sh?`<div class="note g"><b>Model answer</b><p class="pre" dir="auto">${E(q.m)}</p></div>${selfMark(i)}`:`<div><button data-a="reveal">Show model answer</button></div>`):''}`;
+  else body=`<div class="gap" style="gap:10px">${q.ord.map((o,k)=>{const on=run.ans[i]===o,r=sh&&o===q.a,w=sh&&on&&!r;return `<button class="ans ${on?'on':''} ${r?'r':''} ${w?'w':''}" data-a="ans" data-v="${o}" aria-pressed="${on}" ${sh?'disabled':''}><span>${q.t=='tf'?'TF'[k]:L[k]}</span><div dir="auto">${E(q.o[o])}</div>${r?'<em class="good">Correct</em>':w?'<em class="bad">Wrong</em>':''}</button>`}).join('')}</div>${sh?`<div class="note ${right(i)?'g':''}" role="status"><b>${right(i)?'Right.':'Not this time.'}</b> <span dir="auto">${E(q.why||(right(i)?'':'The answer is: '+q.o[q.a]+'.'))}</span></div>`:''}`;
+  return `<div class="gap"><div class="row"><b>Question ${i+1} of ${n}</b><span class="clock push" id="clock"></span><button data-a="leave">Save and leave</button></div>
+  <div class="bar"><i style="width:${(i+1)/n*100}%"></i></div>
+  <div class="sheet gap"><p class="soft" dir="auto">${E(q.ch)} · ${TYPES[q.t]}</p><h2 tabindex="-1" id="qh" dir="auto">${E(q.q)}</h2>${body}
+  <div class="row"><button data-a="prev" ${i?'':'disabled'}>Back</button>${last?'':`<button class="go" id="next" data-a="next">Next</button>`}<button class="${last?'go':''} push" id="${last?'next':'fin'}" data-a="finish">Finish test</button></div>
+  ${confirmDel?`<div class="note row" role="alert"><p>${plural(run.items.filter((_,k)=>!answered(k)&&run.self[k]===undefined).length,'question')} still blank. Finish anyway?</p><button class="go" data-a="finish2">Finish now</button><button data-a="nodel">Keep going</button></div>`:''}</div>
+  <div class="nav" aria-label="Jump to a question">${run.items.map((_,k)=>`<button data-a="jump" data-v="${k}" class="${answered(k)||run.self[k]!==undefined?'d':''} ${k==i?'c':''}" aria-label="Question ${k+1}${answered(k)?', answered':''}">${k+1}</button>`).join('')}</div></div>`}
+const blank=k=>!answered(k)&&run.self[k]===undefined;
+function record(){ // marks for this run; blanks in practice mode are left untried
+  const id=run.exam;if(!exams.some(e=>e.id==id))return;
+  const p=prog[id]=JSON.parse(JSON.stringify(prog[id]||{marks:{},runs:[]}));
+  run.items.forEach((q,i)=>{const r=right(i);if(r===undefined||(run.mode=='practice'&&blank(i)))return;p.marks[q.id]=r});
+  const {s,t}=tally();p.runs=[...p.runs.filter(r=>r.d!=run.t0),{d:run.t0,s,t}].slice(-50);saveProg(id)}
+function tally(k=()=>true){let s=0,t=0,open=0;run.items.forEach((q,i)=>{if(!k(q))return;const r=right(i);if(r===undefined)open++;else{t++;s+=r}});return{s,t,open}}
+function finish(){confirmDel=false;run.end=Date.now();run.items.forEach((_,i)=>run.shown[i]=true);record();saveRun();go('result')}
+function result(){
+  const {s,t,open}=tally(),pc=t?Math.round(s/t*100):0,mins=Math.max(1,Math.round((run.end-run.t0)/60000)),wrong=run.items.map((_,i)=>i).filter(i=>right(i)===0),wr=run.items.map((_,i)=>i).filter(i=>run.items[i].t=='written');
+  return `<div class="gap"><h1 tabindex="-1">${t?(pc>=85?'You are ready for this one':pc>=60?'Good, now fix the misses':'Keep going, start with the misses'):'Mark your written answers'}</h1>
+  <div class="sheet marks gap">${t?`<div class="row" style="gap:24px;align-items:end"><div class="score">${pc}%</div><p>${s} right out of ${t}<br>${run.late?'Time ran out':'About '+plural(mins,'minute')}</p></div>`:''}
+  ${open?`<p>${plural(open,'written answer')} below still to mark.</p>`:''}
+  ${chapters(run.items).map(c=>{const x=tally(q=>q.ch==c);return x.t?`<div><div class="row"><span dir="auto">${E(c)}</span><b class="push">${x.s} / ${x.t}</b></div><div class="bar"><i style="width:${x.s/x.t*100}%"></i></div></div>`:''}).join('')}
+  <div class="row">${wrong.length?`<button class="go" data-a="retry">Retry ${plural(wrong.length,'mistake')}</button>`:''}<button class="${wrong.length?'':'go'}" data-a="home">Back to my sheet</button></div></div>
+  ${wr.length?`<div class="sheet"><h2>Written answers</h2>${wr.map(i=>`<div class="item"><b dir="auto">${E(run.items[i].q)}</b><p class="pre" dir="auto"><span class="soft">You wrote:</span> ${E(run.ans[i]||'nothing')}</p><div class="note g"><b>Model answer</b><p class="pre" dir="auto">${E(run.items[i].m)}</p></div>${selfMark(i)}</div>`).join('')}</div>`:''}
+  ${wrong.some(i=>run.items[i].t!='written')?`<div class="sheet"><h2>What you missed</h2>${wrong.filter(i=>run.items[i].t!='written').map(i=>{const q=run.items[i];return `<div class="item"><b dir="auto">${E(q.q)}</b><p class="bad" dir="auto">Your answer: ${answered(i)?E(q.o[run.ans[i]]):'left blank'}</p><p class="good" dir="auto">Correct: ${E(q.o[q.a])}</p>${q.why?`<p dir="auto">${E(q.why)}</p>`:''}</div>`}).join('')}</div>`:''}</div>`}
+
+// ---------- question list, used for a saved exam and for a new import
+const listOwner=()=>view=='import'?draft:exam();
+const commit=()=>view=='import'?(saveDraft(),Promise.resolve()):saveExam(exam()).catch(()=>{});
+const form=q=>{const o=q.t=='mcq'?[...q.o,...Array(Math.max(0,4-q.o.length)).fill('')]:['','','',''];return `<form class="item" id="qform"><label class="f">Type<select id="e-t">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${q.t==k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label class="f">Chapter<input id="e-ch" dir="auto" value="${E(q.ch)}"></label><label class="f">Question<textarea id="e-q" dir="auto" style="min-height:70px">${E(q.q)}</textarea></label>
+  <fieldset data-for="mcq" ${q.t=='mcq'?'':'hidden'}><legend>Options, with the correct one selected</legend><div class="gap" style="gap:8px">${o.map((x,i)=>`<div class="optrow"><input type="radio" name="e-a" id="e-a${i}" value="${i}" aria-label="Option ${L[i]} is correct" ${q.t=='mcq'&&q.a==i?'checked':''}><input id="e-o${i}" class="eo" dir="auto" aria-label="Option ${L[i]}" value="${E(x)}"></div>`).join('')}</div></fieldset>
+  <label class="f" data-for="tf" ${q.t=='tf'?'':'hidden'}>Correct answer<select id="e-tf"><option value="0">True</option><option value="1" ${q.t=='tf'&&q.a==1?'selected':''}>False</option></select></label>
+  <label class="f" data-for="written" ${q.t=='written'?'':'hidden'}>Model answer<textarea id="e-m" dir="auto">${E(q.m)}</textarea></label>
+  <label class="f" data-for="mcq tf" ${q.t=='written'?'hidden':''}>Explanation (optional)<input id="e-why" dir="auto" value="${E(q.why)}"></label>
+  <p class="bad" id="e-err" role="alert"></p><div class="row"><button class="go">Save question</button><button type="button" data-a="editoff">Cancel</button></div></form>`};
+function rows(){
+  const o=listOwner(),f=find.toLowerCase(),qs=o.questions.filter(q=>!f||(q.q+' '+(q.o||[]).join(' ')).toLowerCase().includes(f));
+  if(!qs.length&&editing!='new')return `<p class="item">${o.questions.length?'No question matches that search.':'No questions yet.'}</p>`;
+  return (editing=='new'?form({t:'mcq',ch:o.questions[0]?.ch||'General',q:'',o:[],a:0}):'')+chapters(qs).map(c=>`<h3 style="padding:20px 0 10px" dir="auto">${E(c)}</h3>`+qs.filter(q=>q.ch==c).map(q=>editing==q.id?form(q):`<div class="item"><p dir="auto"><b>${E(q.q)}</b></p><p class="good pre" dir="auto">${E(q.t=='written'?q.m:q.o[q.a])}</p><div class="row"><button class="link" data-a="edit" data-v="${E(q.id)}">Edit</button><button class="link bad" data-a="delq" data-v="${E(q.id)}">Delete</button></div></div>`).join('')).join('')}
+const listUI=()=>`<div class="row"><input id="find" type="search" aria-label="Search questions" placeholder="Search questions" value="${E(find)}" style="flex:1 1 220px;width:auto"><button data-a="addq">Add one question</button></div><div id="rows">${rows()}</div>`;
+let undo=null;
+const undoUI=()=>undo?`<div class="note row" role="status"><span>Question deleted.</span><button data-a="undo">Undo</button></div>`:'';
+function manage(){const e=exam();return `<div class="gap"><div class="row"><button data-a="home">Back</button></div><h1 tabindex="-1">Questions and answers</h1>
+  <div class="sheet gap"><label class="f">Exam name<input id="ename" dir="auto" value="${E(e.name)}"></label>${undoUI()}${listUI()}</div></div>`}
+
+// ---------- adding questions
+const newDraft=()=>({name:'',to:'new',text:'',questions:[]});
+function importer(){
+  const d=draft,n=d.questions.length;
+  return `<div class="gap"><div class="row"><button data-a="home">Back</button></div><h1 tabindex="-1">Add new questions</h1>
+  <div class="sheet gap"><ol><li><p>Copy the instructions.</p><button class="${d.text?'':'go'}" data-a="copy" style="margin-top:8px">Copy instructions</button> <span id="copied" role="status"></span></li>
+  <li><p>Open Claude, ChatGPT or Gemini. Paste the instructions, attach the photos or PDF of your questions, and send.</p></li>
+  <li><label class="f" style="font-weight:400"><span>Copy the whole reply and paste it here. If it came in parts, add them one after the other.</span><textarea id="paste" dir="auto">${E(d.text)}</textarea></label></li></ol>
+  <textarea id="prompt" readonly hidden aria-label="Instructions to copy">${E(PROMPT)}</textarea>
+  <div class="row"><button class="go" data-a="read">Read the questions</button></div></div>
+  <div class="sheet gap"><h2>${n?plural(n,'question')+' to save':'Nothing read yet'}</h2>${n?`<p>Check the green answers against your lectures before you save. AI can get one wrong.</p>`:''}
+  ${undoUI()}${listUI()}
+  ${n?`<div class="opts"><label class="f">Save as<select id="to"><option value="new">A new exam</option>${exams.length?`<option value="replace" ${d.to=='replace'?'selected':''}>A new exam, and delete all the old ones</option>`:''}${exams.map(e=>`<option value="${E(e.id)}" ${d.to==e.id?'selected':''}>Add to ${E(e.name)}</option>`).join('')}</select></label>
+  <label class="f" ${['new','replace'].includes(d.to)?'':'hidden'}>Exam name<input id="dname" dir="auto" placeholder="Operating Systems" value="${E(d.name)}"></label></div>
+  <div class="row"><button class="go ${d.to=='replace'?'del':''}" data-a="savedraft">${d.to=='replace'?`Save and delete ${plural(exams.length,'old exam')}`:'Save questions'}</button><button data-a="cleardraft">Throw these away</button></div>`:''}</div></div>`}
+const PROMPT=`Turn the exam questions in the attached photos, PDF or text into data for my practice quiz. Read every question and reply with only one JSON code block in this shape:
+{"questions":[{"ch":"Chapter 1: Title","t":"mcq","q":"...","o":["...","..."],"a":0,"why":"..."},{"ch":"...","t":"tf","q":"...","a":true,"why":"..."},{"ch":"...","t":"written","q":"...","m":"..."}]}
+Rules: copy wording exactly and fix only obvious scan errors. Leave out option letters and question numbers. "a" for mcq is the zero-based index of the correct option; for tf it is true or false. If the sheet marks an answer, use it, otherwise work out the correct one carefully. "why" is one short sentence explaining the answer. "m" is a concise model answer that would earn full marks. Keep the language of the sheet. Ignore everything that is not an exam question, such as lecture text, page numbers, and other windows in a screenshot. Give every question its chapter heading in "ch". Skip a question whose text is cut off. Do not skip anything else. If there are too many questions for one reply, stop after a complete question, and when I say continue, carry on in a new JSON block with the same shape.`;
+const clean=l=>l.map(x=>{const b={id:uid(),ch:String(x.ch||'General').trim(),q:String(x.q||'').trim()},why=x.why?{why:String(x.why)}:{};if(!b.q)return;
+  if(x.t=='mcq'&&Array.isArray(x.o)&&x.o.length>1&&x.o.length<=8&&Number.isInteger(x.a)&&x.o[x.a]!==undefined)return{...b,t:'mcq',o:x.o.map(String),a:x.a,...why};
+  if(x.t=='tf'&&typeof x.a=='boolean')return{...b,t:'tf',o:['True','False'],a:x.a?0:1,...why};
+  if(x.t=='written')return{...b,t:'written',m:String(x.m||'')}}).filter(Boolean);
+// Collects every complete question object, so extra words, several blocks or a reply cut short still work.
+function extract(s){const out=[],open=[];let str=false;
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(str){if(c=='\\')i++;else if(c=='"')str=false;continue}
+    if(c=='"'&&open.length)str=true;else if(c=='{')open.push(i);
+    else if(c=='}'&&open.length){const t=s.slice(open.pop(),i+1);if(t.length<20000)try{const o=JSON.parse(t);if(o.t&&o.q)out.push(o)}catch{}}}
+  return out}
+function read(){
+  const all=extract(draft.text),got=clean(all),bad=all.length-got.length;
+  if(!draft.text.trim())msg='Paste the reply first.';
+  else if(!got.length)msg='No questions found in that text. Paste the full reply that starts with { "questions".';
+  else{draft.questions.push(...got);draft.text='';saveDraft();msg=plural(got.length,'question')+' read.'+(bad?` ${plural(bad,'question')} had no clear answer and ${bad==1?'was':'were'} left out.`:'')}
+  draw();scrollTo(0,0)}
+async function saveDraftExam(){
+  const d=draft;if(['new','replace'].includes(d.to)){if(!d.name.trim()){msg='Give the exam a name first.';draw();$('dname')?.focus();return}
+    const old=exams.map(e=>e.id),id=uid();await saveExam({id,name:d.name.trim(),created:Date.now(),questions:d.questions});if(d.to=='replace')for(const o of old)await dropExam(o);cur=id}
+  else{const e=exams.find(x=>x.id==d.to);if(!e){d.to='new';msg='That exam no longer exists. Save as a new one.';draw();return}await saveExam({...e,questions:[...e.questions,...d.questions]});cur=e.id}
+  store.set('cur',cur);set.off=[];store.set('set',set);draft=null;saveDraft();msg='Saved.';go('home',true)}
+
+// ---------- drawing
+const bar=()=>`<div class="row me"><img src="${PEOPLE[me].img}" alt=""><b>${PEOPLE[me].name}</b><button class="push" data-a="out">Switch person</button></div>`;
+function draw(){
+  if(!me){app.innerHTML=`<div class="gap"><h1 tabindex="-1">Who is studying?</h1><p>Each of you has your own exams, marks and mistakes.</p><div class="who">${Object.entries(PEOPLE).map(([k,p])=>`<button data-a="in" data-v="${k}"><img src="${p.img}" alt="">${p.name}</button>`).join('')}</div></div>`;return}
+  if(exams===null){app.innerHTML=bar()+`<div class="gap"><h1>Exam practice</h1><div class="sheet"><p>${E(err||'Loading your questions…')}</p></div></div>`;return}
+  if(view=='run'&&!run||view=='result'&&!run?.end||view=='manage'&&!exam())view='home';
+  const f=document.activeElement?.id;
+  app.innerHTML=(view=='run'?'':bar())+(msg?`<div class="sheet" role="status" style="margin-bottom:18px"><p>${E(msg)}</p></div>`:'')+({home,run:test,result,manage,import:importer})[view]();
+  if(f)$(f)?.focus({preventScroll:true});tick()}
+function go(v,keep){view=v;editing=null;confirmDel=false;find='';undo=null;if(!keep)msg='';draw();scrollTo(0,0);app.querySelector('h1,h2')?.focus({preventScroll:true})}
+function tick(){const c=$('clock');if(view!='run'||!c||!run)return;const s=Math.floor((Date.now()-run.t0)/1000),left=run.min*60-s;if(run.min&&left<=0){run.late=true;finish();return}const x=run.min?left:s;c.textContent=(run.min?'Time left ':'')+(x/60|0)+':'+String(x%60).padStart(2,'0')}
+setInterval(tick,1000);
+const move=i=>{run.i=Math.max(0,Math.min(run.items.length-1,i));confirmDel=false;saveRun();draw();$('qh')?.focus()};
+const A={
+  in:v=>{me=v;raw.set('me',v);loadLocal();connect();go(run&&!run.end?'run':'home')},
+  out:()=>{unsub.forEach(f=>f());unsub=[];me=null;raw.set('me',null);exams=null;prog={};err='';go('home')},
+  hci:async()=>{const id=uid();try{const d=await (await fetch('hci.json')).json();await saveExam({...d,id,created:Date.now()});cur=id;store.set('cur',id);go('home')}catch(e){if(!msg){msg='The sheet could not be loaded. Check your connection.';draw()}}},
+  copy:async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copied').textContent='Copied.'}catch{const p=$('prompt');p.hidden=false;p.focus();p.select();$('copied').textContent='Copy the text below.'}},
+  home:()=>go('home'),tab:v=>{cur=v;store.set('cur',v);set.off=[];store.set('set',set);go('home')},
+  import:()=>{draft??=newDraft();go('import')},manage:()=>go('manage'),
+  askdel:()=>{confirmDel=true;draw();app.querySelector('[data-a=nodel]').focus()},nodel:()=>{confirmDel=false;draw()},
+  dodel:async()=>{const id=exam().id;if(run?.exam==id){run=null;saveRun()}try{await dropExam(id);cur=null;store.set('cur',null);go('home')}catch{}},
+  start:()=>{const l=shuffle(matching());start(set.n=='all'?l:l.slice(0,+set.n))},
+  resume:()=>go('run'),drop:()=>{run=null;saveRun();draw()},leave:()=>go('home'),
+  ans:v=>{if(run.shown[run.i])return;run.ans[run.i]=+v;if(run.mode=='practice')run.shown[run.i]=true;saveRun();draw();$('next')?.focus({preventScroll:run.mode!='practice'})},
+  reveal:()=>{run.shown[run.i]=true;saveRun();draw()},
+  self:(v,b)=>{run.self[b.dataset.i]=+v;saveRun();if(run.end)record();const y=scrollY;draw();scrollTo(0,y)},
+  prev:()=>move(run.i-1),next:()=>move(run.i+1),jump:v=>move(+v),
+  finish:()=>{if(run.items.some((_,k)=>blank(k))){confirmDel=true;draw();app.querySelector('[data-a=finish2]').focus()}else finish()},finish2:finish,
+  retry:()=>{const l=run.items.filter((_,i)=>right(i)===0).map(({ord,...q})=>q);cur=run.exam;if(!exams.some(e=>e.id==cur))return go('home');start(l)},
+  edit:v=>{editing=v;draw();$('e-q').focus();$('qform').scrollIntoView({block:'nearest'})},editoff:()=>{editing=null;draw()},addq:()=>{editing='new';find='';draw();$('e-q').focus()},
+  delq:v=>{const o=listOwner(),i=o.questions.findIndex(q=>q.id==v);undo={i,q:o.questions[i]};o.questions=o.questions.filter(q=>q.id!=v);commit();const y=scrollY;draw();scrollTo(0,y)},
+  undo:()=>{const o=listOwner(),l=[...o.questions];l.splice(undo.i,0,undo.q);o.questions=l;undo=null;commit();draw()},
+  read,savedraft:()=>saveDraftExam().catch(()=>{}),cleardraft:()=>{draft=newDraft();saveDraft();draw()}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!['self','read'].includes(b.dataset.a))msg='';A[b.dataset.a](b.dataset.v,b)}});
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.id=='written'){run.ans[run.i]=t.value;saveRun()}
+  if(t.id=='paste'){draft.text=t.value;saveDraft()}if(t.id=='dname'){draft.name=t.value;saveDraft()}
+  if(t.id=='find'){find=t.value;editing=null;$('rows').innerHTML=rows()}});
+app.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.ch!==undefined){set.off=t.checked?set.off.filter(c=>c!=t.dataset.ch):[...set.off,t.dataset.ch]}
+  else if(t.name=='types')set.types=t.checked?[...set.types,t.value]:set.types.filter(x=>x!=t.value);
+  else if(['mode','pool'].includes(t.name))set[t.name]=t.value;else if(t.id=='n'||t.id=='min')set[t.id]=t.value;
+  else if(t.id=='to'){draft.to=t.value;saveDraft();draw();return}
+  else if(t.id=='ename'){if(t.value.trim()){exam().name=t.value.trim();commit()}return}
+  else if(t.id=='e-t'){for(const x of $('qform').querySelectorAll('[data-for]'))x.hidden=!x.dataset.for.split(' ').includes(t.value);return}
+  else return;
+  store.set('set',set);draw()});
+app.addEventListener('submit',e=>{e.preventDefault();const t=$('e-t').value,q={id:editing=='new'?uid():editing,ch:$('e-ch').value.trim()||'General',t,q:$('e-q').value.trim()},bad=m=>{$('e-err').textContent=m};
+  if(!q.q)return bad('Write the question first.');
+  if(t=='mcq'){const all=[...document.querySelectorAll('.eo')].map(x=>x.value.trim()),a=+document.querySelector('[name=e-a]:checked')?.value;if(all.filter(Boolean).length<2)return bad('Add at least two options.');if(!all[a])return bad('Select which option is correct.');q.o=all.filter(Boolean);q.a=all.slice(0,a).filter(Boolean).length}
+  if(t=='tf'){q.o=['True','False'];q.a=+$('e-tf').value}
+  if(t=='written')q.m=$('e-m').value.trim();else if($('e-why').value.trim())q.why=$('e-why').value.trim();
+  const o=listOwner();o.questions=editing=='new'?[q,...o.questions]:o.questions.map(x=>x.id==q.id?q:x);editing=null;commit();const y=scrollY;draw();scrollTo(0,y)});
+addEventListener('keydown',e=>{if(!me||view!='run'||!run||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;const q=run.items[run.i],k=e.key.toLowerCase();
+  if(e.key=='ArrowRight')return move(run.i+1);if(e.key=='ArrowLeft')return move(run.i-1);
+  if(q.t=='written'||k.length!=1)return;const n=q.t=='tf'&&'tf'.includes(k)?'tf'.indexOf(k):/[1-8]/.test(k)?k-1:'abcdefgh'.indexOf(k);if(n>=0&&n<q.ord.length)A.ans(q.ord[n])});
+
+// ---------- start
+function connect(){
+  const who=me;exams=null;prog={};err='';let first=true;
+  if(!db){err='The online storage could not be reached. Check your connection and reload.';return}
+  const wait=setTimeout(()=>{if(who==me&&exams===null){err='Your questions are taking a while to load. Check your connection.';draw()}},10000);
+  const copy=d=>JSON.parse(JSON.stringify(d.data()));
+  unsub=[()=>clearTimeout(wait),
+  db.collection(sheets()).onSnapshot(s=>{
+    if(s.metadata.fromCache&&!s.docs.length&&exams===null)return;clearTimeout(wait);
+    const next=s.docs.map(d=>({id:d.id,...copy(d)})).filter(e=>Array.isArray(e.questions)).sort((a,b)=>b.created-a.created),same=JSON.stringify(next)==JSON.stringify(exams);exams=next;
+    if(first||(!same&&view=='home')){first=false;draw()}
+  },e=>{clearTimeout(wait);if(exams===null){err=e.code=='permission-denied'?DENIED:'Your questions could not be loaded. Reload to try again.';draw()}}),
+  db.collection('exams/'+me+'/marks').onSnapshot(s=>{s.docs.forEach(d=>prog[d.id]=copy(d));if(view=='home'&&exams)draw()},()=>{})]}
+try{firebase.initializeApp(SCRAPBOOK_CONFIG.firebase.config);db=firebase.firestore()}catch(e){console.warn('Storage did not start',e)}
+loadLocal();if(me){if(run&&!run.end)view='run';connect()}draw();
+}
+</script></body></html>
