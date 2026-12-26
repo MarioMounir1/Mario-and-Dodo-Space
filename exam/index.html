@@ -69,6 +69,7 @@ ol{margin:0;padding-left:1.3em;display:grid;gap:12px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .up{position:relative;display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border-radius:99px;background:var(--ink);color:var(--sheet);font-weight:700;cursor:pointer}
 .up input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.up:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+a.out{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:99px;color:inherit;text-decoration:none}
 </style></head><body>
 <main id="app"><h1>Exam practice</h1><p>Loading…</p></main>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -292,9 +293,9 @@ async function saveDraftExam(){
   store.set('cur',cur);set.off=[];store.set('set',set);draft=null;saveDraft();msg='Saved.';go('home',true)}
 
 // ---------- drawing
-const bar=()=>`<div class="row me"><img src="${PEOPLE[me].img}" alt=""><b>${PEOPLE[me].name}</b><button class="push" data-a="out">Switch person</button></div>`;
+const bar=()=>`<div class="row me"><img src="${PEOPLE[me].img}" alt=""><b>${PEOPLE[me].name}</b><a class="out push" href="../">Back to our site</a><button data-a="out">Switch person</button></div>`;
 function draw(){
-  if(!me){app.innerHTML=`<div class="gap"><h1 tabindex="-1">Who is studying?</h1><p>Each of you has your own exams, marks and mistakes.</p><div class="who">${Object.entries(PEOPLE).map(([k,p])=>`<button data-a="in" data-v="${k}"><img src="${p.img}" alt="">${p.name}</button>`).join('')}</div></div>`;return}
+  if(!me){app.innerHTML=`<div class="gap"><h1 tabindex="-1">Who is studying?</h1><p>Each of you has your own exams, marks and mistakes.</p><div class="who">${Object.entries(PEOPLE).map(([k,p])=>`<button data-a="in" data-v="${k}"><img src="${p.img}" alt="">${p.name}</button>`).join('')}</div><div><a class="out" href="../">Back to our site</a></div></div>`;return}
   if(exams===null){app.innerHTML=bar()+`<div class="gap"><h1>Exam practice</h1><div class="sheet"><p>${E(err||'Loading your questions…')}</p></div></div>`;return}
   if(view=='run'&&!run||view=='result'&&!run?.end||view=='manage'&&!exam())view='home';
   const f=document.activeElement?.id;
