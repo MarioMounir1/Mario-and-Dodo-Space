@@ -60,6 +60,17 @@ window.SCRAPBOOK_CONFIG = {
     placeholderTone: "rose",
   },
 
+  // Our Wrapped (year recap story). Hearted photos and everything we add
+  // to the site join these picks automatically.
+  wrapped: {
+    year: 2026,
+    buttonText: "Play our 2026 Wrapped",
+    coverSrc: "photos/photo-1.jpg",
+    introAr: "سنتنا سوا في كام دقيقة",
+    moments: ["static_1", "static_2", "static_3", "static_4"],
+    words: ["بحبك اكترر ماي سويت موووريي", "بحبك اوي يا روح قلبي", "You really are my everything"],
+  },
+
   // Polaroid Photo Gallery
   galleryHeading: "Our Memories",
   gallerySubheadingAr: "ذكرياتنا سوا اللي بنحبها أوي",

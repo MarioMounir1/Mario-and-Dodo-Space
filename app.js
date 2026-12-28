@@ -2290,6 +2290,21 @@
     spawnHearts(loveBtn, 10);
   });
 
+  // ================= OUR WRAPPED =================
+  window.initWrapped({
+    cfg,
+    hasArabic,
+    sanitizeHttpUrl,
+    onAddSong: openAddSongModal,
+    getData: () => ({
+      photos: [...cfg.photos, ...dynamicMemories],
+      videos: [...(videosCfg.videos || []), ...dynamicVideos],
+      songs: [...(songsCfg.songs || []), ...dynamicSongs],
+      notes: notesList,
+      favIds,
+    }),
+  });
+
   // ================= SAFE SCROLL REVEAL =================
   if ("IntersectionObserver" in window) {
     document.documentElement.classList.add("js-animate");

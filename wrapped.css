@@ -1,0 +1,455 @@
+/* ================= OUR WRAPPED =================
+   Colours come from our own photos: his navy sweater, the lanterns,
+   the orange wall sign, the blush paper. */
+.btn-wrapped {
+  flex-basis: 100%;
+  max-width: 24rem;
+  padding: 1.05rem 1.6rem;
+  border: 0;
+  border-radius: 14px;
+  background: #e8622c;
+  color: #1b2145;
+  font: 800 1.2rem/1.2 "Rubik", "Cairo", sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-wrapped:hover {
+  background: #f4b23c;
+}
+
+.btn-wrapped:focus-visible {
+  outline: 3px solid #1b2145;
+  outline-offset: 3px;
+}
+
+.wrapped {
+  --wr-bg: #e8622c;
+  --wr-fg: #1b2145;
+  --wr-accent: #fff6e6;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--wr-bg);
+  color: var(--wr-fg);
+  font-family: "Rubik", "Cairo", sans-serif;
+  line-height: 1.45;
+}
+
+.wrapped[data-tone="navy"] {
+  --wr-bg: #1b2145;
+  --wr-fg: #fff6e6;
+  --wr-accent: #f4b23c;
+}
+.wrapped[data-tone="lantern"] {
+  --wr-bg: #f4b23c;
+}
+.wrapped[data-tone="blush"] {
+  --wr-bg: #f3c3c0;
+}
+.wrapped[data-tone="cream"] {
+  --wr-bg: #fff6e6;
+  --wr-accent: #e8622c;
+}
+.wrapped[data-tone="rose"] {
+  --wr-bg: #8d2f3b;
+  --wr-fg: #fff6e6;
+  --wr-accent: #f3c3c0;
+}
+
+/* Phone-shaped stage; every size inside is relative to it */
+.wr-stage {
+  position: relative;
+  width: min(100vw, 62vh);
+  width: min(100vw, 62dvh);
+  height: 100%;
+  margin: 0 auto;
+  container-type: size;
+}
+
+.wr-top {
+  position: absolute;
+  inset: max(0.8rem, env(safe-area-inset-top)) 1rem auto;
+  z-index: 3;
+}
+
+.wr-bars {
+  display: flex;
+  gap: 4px;
+}
+
+.wr-bars span {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--wr-fg) 25%, transparent);
+}
+
+.wr-bars span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wr-fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.wr-bars .is-done::after {
+  transform: none;
+}
+
+.wr-bars .is-current::after {
+  animation: wr-timer 8s linear forwards;
+}
+
+.is-paused .wr-bars .is-current::after {
+  animation-play-state: paused;
+}
+
+/* The last slide stays until we close it */
+.wr-bars .is-current:last-child::after {
+  animation: none;
+  transform: none;
+}
+
+@keyframes wr-timer {
+  to {
+    transform: none;
+  }
+}
+
+.wr-controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.wr-controls button {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 0.95rem "Rubik", sans-serif;
+  cursor: pointer;
+}
+
+/* Tap the left third to go back, the rest to go on */
+.wr-prev,
+.wr-next {
+  position: absolute;
+  inset: 5rem auto 0 0;
+  z-index: 1;
+  width: 33%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wr-next {
+  inset: 5rem 0 0 auto;
+  width: 67%;
+}
+
+.wr-prev:disabled,
+.wr-next:disabled {
+  cursor: default;
+}
+
+.wrapped button:focus-visible,
+.wrapped a:focus-visible {
+  outline: 3px solid var(--wr-fg);
+  outline-offset: -3px;
+}
+
+.wr-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.2cqh;
+  padding: 5.5rem 1.5rem max(1.8rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.wr-slide a,
+.wr-slide button {
+  pointer-events: auto;
+}
+
+.wr-slide p,
+.wr-slide h2,
+.wr-slide ul,
+.wr-slide blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.wr-title {
+  font-size: clamp(2.2rem, 12cqw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.wr-title-sm {
+  font-size: clamp(1.6rem, 8cqw, 2.7rem);
+}
+
+.wr-ar {
+  font-size: clamp(1.05rem, 4.8cqw, 1.5rem);
+  font-weight: 500;
+}
+
+.wr-body {
+  max-width: 34ch;
+  font-size: clamp(1rem, 4.2cqw, 1.25rem);
+}
+
+.wr-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.wr-title.wr-clamp {
+  -webkit-line-clamp: 3;
+  line-height: 1.2;
+}
+
+.wr-ar.wr-clamp {
+  -webkit-line-clamp: 2;
+}
+
+.wr-btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wr-fg);
+  color: var(--wr-bg);
+  font: 700 1rem "Rubik", "Cairo", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Cover: our photo seen through the year */
+.wr-year {
+  margin-left: -0.04em !important;
+  background-position: 50% 32%;
+  background-size: cover;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: min(74cqw, 38cqh);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  animation: wr-open 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wr-year span {
+  display: block;
+}
+
+.wr-year span + span {
+  padding-bottom: 0.06em;
+}
+
+@keyframes wr-open {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* One heart per day */
+.wr-days {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.4cqh 0;
+  font-size: min(6cqw, 3.6cqh);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.wr-day {
+  color: color-mix(in srgb, var(--wr-fg) 22%, transparent);
+}
+.wr-day.is-past {
+  color: #f3c3c0;
+}
+.wr-day.is-saved {
+  color: var(--wr-accent);
+}
+
+.wr-print {
+  align-self: center;
+  max-width: 100%;
+  max-height: 50cqh;
+  border: 10px solid #fffdf9;
+  box-shadow: 0 18px 40px rgba(27, 33, 69, 0.3);
+  transform: rotate(-1.6deg);
+}
+
+.wr-print-sm {
+  max-height: 27cqh;
+  align-self: flex-start;
+}
+
+.wr-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  height: 70cqh;
+}
+
+.wr-collage.is-dense {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.wr-collage img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.wr-word {
+  font-size: min(calc(150cqw / var(--len)), 30cqh);
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.wr-lines {
+  display: grid;
+  gap: 2.6cqh;
+}
+
+.wr-line > p {
+  font-size: clamp(1.15rem, 5.6cqw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wr-lines.is-few p {
+  font-size: clamp(1.8rem, 9.5cqw, 3rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.wr-line cite {
+  display: block;
+  color: var(--wr-accent);
+  font-style: normal;
+}
+
+.wr-songs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.8cqh;
+  list-style: none;
+}
+
+.wr-song {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wr-song .wr-btn {
+  align-self: center;
+}
+
+.wr-song-cover {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 9.5cqh;
+  height: 9.5cqh;
+  overflow: hidden;
+  background: var(--wr-fg);
+  color: var(--wr-bg);
+  font-size: 1.6rem;
+}
+
+.wr-song-cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wr-song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wr-song-info > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wr-song-info strong {
+  font-size: 1.15rem;
+}
+
+.wr-recap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2cqh 1rem;
+  list-style: none;
+}
+
+.wr-recap strong {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(1.6rem, 8cqw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-year,
+  .wr-bars .is-current::after {
+    animation: none;
+  }
+  .wr-bars .is-current::after {
+    transform: none;
+  }
+  .wr-pause {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 580px) {
+  .btn-wrapped {
+    text-align: center;
+  }
+}
